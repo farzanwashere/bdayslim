@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        'crimson': ['Crimson Text', 'serif'],
+        'crimson': ['Playfair Display', 'serif'],
         'inter': ['Inter', 'sans-serif'],
       },
       colors: {

@@ -24,18 +24,18 @@ export const LoveModal = ({ open, onOpenChange }: LoveModalProps) => {
   const handleYesClick = () => {
     setShowLoveMessage(true);
     setShowHearts(true);
-    
-    // Keep the modal open longer to show the message and animation
+
+    // Close modal immediately after showing brief animation
     setTimeout(() => {
       setShowLoveMessage(false);
       onOpenChange(false);
       setShowHearts(false);
-    }, 4000); // Increased duration to show the message
+    }, 500); // Quick close
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-gradient-to-br from-birthday-pink to-birthday-peach border-none">
+      <DialogContent className="sm:max-w-md bg-gradient-to-br from-gray-900/95 to-purple-900/95 border-2 border-pink-500/50 backdrop-blur-sm">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -49,7 +49,7 @@ export const LoveModal = ({ open, onOpenChange }: LoveModalProps) => {
             <Heart className="w-20 h-20 mx-auto text-love-red fill-love-red" />
           </motion.div>
 
-          <h2 className="font-crimson text-3xl font-bold text-foreground mb-8">
+          <h2 className="font-crimson text-3xl font-bold bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent mb-8">
             Do you love me?
           </h2>
 
@@ -68,7 +68,7 @@ export const LoveModal = ({ open, onOpenChange }: LoveModalProps) => {
             <div className="flex gap-4">
               <Button
                 onClick={handleYesClick}
-                className="bg-love-red hover:bg-love-red/90 text-white font-semibold px-8 py-6 text-lg rounded-full z-10 transform transition-transform hover:scale-105"
+                className="bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-semibold px-8 py-6 text-lg rounded-full z-10 transform transition-transform hover:scale-105"
               >
                 Yes! ❤️
               </Button>
@@ -77,6 +77,8 @@ export const LoveModal = ({ open, onOpenChange }: LoveModalProps) => {
                 animate={noButtonPosition}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 onHoverStart={handleNoHover}
+                onClick={handleNoHover}
+                onTouchStart={handleNoHover}
                 whileHover={{ scale: 1.1 }}
                 className="relative z-0"
               >
